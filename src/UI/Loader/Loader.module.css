@@ -1,0 +1,35 @@
+.loader {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px dashed teal;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: rotate 1s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    position: relative;
+}
+
+.loader::before {
+    content: '';
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    border-radius: 50%;
+    border: 2px dotted #ff4081;
+    top: -5%;
+    left: -5%;
+    animation: rotate 2s infinite linear reverse;
+    opacity: 0.7;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.2);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
